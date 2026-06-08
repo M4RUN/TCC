@@ -1,7 +1,7 @@
 CXX      := g++
 CXXFLAGS := -std=c++17 -O3 -march=native -funroll-loops -DMAX_N=4096
 TARGET   := mct
-SRC      := mct_fixed.cpp
+SRC      := mct.cpp
 INSTANCES := mcq_clique/test_instances
 TIMEOUT   := 600   # seconds per instance for the batch run
 
