@@ -7,8 +7,7 @@ MCT_CPP/mcq_clique/mcq
 MCT_CPP/gmon.out
 *.o
 
-# Instance / benchmark data folders
-**/instancias/
+# Benchmark test data folders
 **/test_instances/
 
 # Test scripts

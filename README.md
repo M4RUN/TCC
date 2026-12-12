@@ -9,10 +9,32 @@ Implementações desenvolvidas para o Trabalho de Conclusão de Curso, cobrindo 
 ```
 .
 ├── ASAHIRO/           # Algoritmos de aproximação para Max d-Club
+│   └── instancias/    # Instâncias DIMACS (.clq)
 ├── TSP/               # TSP com Prazos (DlTSP) — 2,5-aproximação
+│   └── instancias/    # Instâncias TSPLIB (.tsp)
 ├── MCT_CPP/           # Clique Máximo (MCT e MCQ) em C++
 ├── run_5x_benchmark.py
 └── run_100x_benchmark.py
+```
+
+---
+
+## Instâncias
+
+As instâncias usadas nos experimentos estão versionadas no repositório:
+
+| Pasta | Conteúdo | Formato | Usada por |
+|-------|----------|---------|-----------|
+| [`ASAHIRO/instancias/`](ASAHIRO/instancias/) | 83 grafos do benchmark DIMACS de clique (brock, C, c-fat, DSJC, hamming, johnson, keller, MANN, p_hat, san, sanr, …) | DIMACS `.clq` | `ASAHIRO/star.py`, MCT_CPP, benchmarks |
+| [`TSP/instancias/`](TSP/instancias/) | 111 instâncias da TSPLIB (a280, att48, berlin52, burma14, …) | TSPLIB `.tsp` | `TSP/run_experiments.py`, benchmarks |
+
+> A pasta `ASAHIRO/instancias/` ocupa cerca de 260 MB; o maior arquivo é `MANN_a81.clq` (60 MB).
+
+O MCT_CPP usa as mesmas instâncias DIMACS do ASAHIRO, mas o `run_100x_benchmark.py` as procura em `MCT_CPP/mcq_clique/test_instances/` (pasta não versionada). Para criá-la a partir das instâncias do ASAHIRO:
+
+```bash
+mkdir -p MCT_CPP/mcq_clique/test_instances
+cp ASAHIRO/instancias/*.clq MCT_CPP/mcq_clique/test_instances/
 ```
 
 ---
@@ -63,14 +85,15 @@ pip install numpy networkx
 
 Solver exato de clique máximo com **branch-and-bound** e limite de tempo configurável.
 
-#### MCQ
+#### MCT
 
-Implementa o algoritmo **MCQ** de Tomita et al. (2010):
+Implementa uma versão adaptada do algoritmo **MCT** de Tomita et al. (2017):
 - **Bit-paralelismo** com `std::bitset`
 - **Poda por coloração** (upper bound guloso)
 - Aceita instâncias no formato **DIMACS** (`.clq` / `.col`)
 
-> Tomita, E. et al. (2010). *A Much Faster Algorithm for Finding a Maximum Clique.* WALCOM 2010, LNCS 5942, 209–220.
+> TOMITA, E. et al. *A much faster algorithm for finding a maximum clique with computational experiments.* Journal of Information Processing, v. 25, p. 667–677, 2017.
+
 
 **Build:**
 ```bash
@@ -111,3 +134,4 @@ python run_100x_benchmark.py
 | numpy | ≥ 1.20 |
 | networkx | ≥ 2.5 |
 | C++ | C++17, GCC/Clang com `-O3 -march=native` |
+om
